@@ -1,0 +1,26 @@
+[package]
+name = "filmframe"
+version = "1.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "GPU batch processing for scanned photographic negatives"
+
+[dependencies]
+anyhow = "1.0"
+bytemuck = { version = "1.22", features = ["derive"] }
+clap = { version = "4.5", features = ["derive"] }
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "wgpu", "x11", "wayland"] }
+flashraw = { version = "0.5.3", default-features = false, features = ["rayon", "simd", "mmap"] }
+image = { version = "0.25.6", default-features = false, features = ["png", "jpeg", "tiff"] }
+pollster = "0.4"
+rfd = { version = "0.15.3", default-features = false, features = ["xdg-portal", "async-std"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tempfile = "3.20"
+wgpu = { version = "24.0.5", features = ["wgsl"] }
+
+[build-dependencies]
+winresource = { version = "0.1.34", default-features = false }
+
+[profile.release]
+strip = true
